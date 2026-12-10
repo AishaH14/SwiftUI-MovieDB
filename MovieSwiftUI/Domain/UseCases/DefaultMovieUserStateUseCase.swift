@@ -16,29 +16,32 @@ final class DefaultMovieUserStateUseCase: MovieUserStateUseCase {
         self.accountRepository = accountRepository
     }
 
-    func fetchState(movieId: Int, sessionId: String) async throws -> MovieUserState {
+    func fetchState(movieId: Int, category: MediaCategory, sessionId: String) async throws -> MovieUserState {
         try await accountRepository.fetchMovieUserState(
             movieId: movieId,
+            category: category,
             sessionId: sessionId
         )
     }
 
-    func updateFavorite(movieId: Int, favorite: Bool, sessionId: String) async throws {
+    func updateFavorite(movieId: Int, category: MediaCategory, favorite: Bool, sessionId: String) async throws {
         let account = try await accountRepository.fetchAccount(sessionId: sessionId)
         try await accountRepository.updateFavorite(
             accountId: account.id,
             sessionId: sessionId,
             movieId: movieId,
+            category: category,
             favorite: favorite
         )
     }
 
-    func updateWatchlist(movieId: Int, watchlist: Bool, sessionId: String) async throws {
+    func updateWatchlist(movieId: Int, category: MediaCategory, watchlist: Bool, sessionId: String) async throws {
         let account = try await accountRepository.fetchAccount(sessionId: sessionId)
         try await accountRepository.updateWatchlist(
             accountId: account.id,
             sessionId: sessionId,
             movieId: movieId,
+            category: category,
             watchlist: watchlist
         )
     }

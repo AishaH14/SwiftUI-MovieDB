@@ -9,5 +9,5 @@
 import Foundation
 
 protocol FetchMovieDetailsUseCase {
-    func execute(movieId: Int) async throws -> MovieSummary
+    func execute(movieId: Int, category: MediaCategory) async throws -> MovieSummary
 }

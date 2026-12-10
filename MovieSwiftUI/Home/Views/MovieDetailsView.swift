@@ -146,13 +146,16 @@ struct MovieDetailsView: View {
             }
             .disabled(viewModel.isUpdatingFavorite)
 
-            MovieActionButton(
-                title: "Add to List",
-                systemImage: "text.badge.plus",
-                color: .gray
-            ) {
-                performIfSignedIn { _ in
-                    isShowingSelectList = true
+            // TMDB lists accept movies only.
+            if viewModel.category == .movies {
+                MovieActionButton(
+                    title: "Add to List",
+                    systemImage: "text.badge.plus",
+                    color: .gray
+                ) {
+                    performIfSignedIn { _ in
+                        isShowingSelectList = true
+                    }
                 }
             }
         }

@@ -150,10 +150,10 @@ final class MediaListViewModel {
             try await listMoviesUseCase.removeMovie(movieId, fromList: list.id, sessionId: sessionId)
 
         case .favorites:
-            try await movieUserStateUseCase.updateFavorite(movieId: movieId, favorite: false, sessionId: sessionId)
+            try await movieUserStateUseCase.updateFavorite(movieId: movieId, category: .movies, favorite: false, sessionId: sessionId)
 
         case .watchlist:
-            try await movieUserStateUseCase.updateWatchlist(movieId: movieId, watchlist: false, sessionId: sessionId)
+            try await movieUserStateUseCase.updateWatchlist(movieId: movieId, category: .movies, watchlist: false, sessionId: sessionId)
         }
     }
 

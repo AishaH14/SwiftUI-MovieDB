@@ -27,9 +27,9 @@ final class DefaultMovieRepository: MovieRepository {
         return response.toDomain()
     }
 
-    func fetchMovieDetails(movieId: Int) async throws -> MovieSummary {
+    func fetchMovieDetails(movieId: Int, category: MediaCategory) async throws -> MovieSummary {
         let response = try await networkClient.request(
-            MovieEndpoints.details(movieId: movieId)
+            MovieEndpoints.details(movieId: movieId, category: category)
         )
         return response.toDomain()
     }

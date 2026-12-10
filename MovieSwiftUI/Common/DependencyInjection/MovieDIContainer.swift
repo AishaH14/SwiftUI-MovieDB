@@ -62,9 +62,10 @@ final class MovieDIContainer {
     }
 
     @MainActor
-    func makeMovieDetailsViewModel(movieId: Int) -> MovieDetailsViewModel {
+    func makeMovieDetailsViewModel(movieId: Int, category: MediaCategory) -> MovieDetailsViewModel {
         MovieDetailsViewModel(
             movieId: movieId,
+            category: category,
             fetchMovieDetailsUseCase: makeFetchMovieDetailsUseCase(),
             movieUserStateUseCase: makeMovieUserStateUseCase()
         )

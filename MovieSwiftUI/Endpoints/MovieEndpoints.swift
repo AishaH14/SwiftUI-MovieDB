@@ -29,12 +29,12 @@ enum MovieEndpoints {
             }
         }
 
-        static func details(_ movieId: Int) -> String {
-            "\(movie)/\(movieId)"
+        static func details(_ movieId: Int, category: MediaCategory) -> String {
+            "\(mediaType(category))/\(movieId)"
         }
 
-        static func accountStates(_ movieId: Int) -> String {
-            "\(details(movieId))/account_states"
+        static func accountStates(_ movieId: Int, category: MediaCategory) -> String {
+            "\(details(movieId, category: category))/account_states"
         }
 
         static func search(_ category: MediaCategory) -> String {
@@ -74,16 +74,17 @@ enum MovieEndpoints {
         APIEndpoint(path: Path.genres(category))
     }
 
-    static func details(movieId: Int) -> APIEndpoint<MovieDTO> {
-        APIEndpoint(path: Path.details(movieId))
+    static func details(movieId: Int, category: MediaCategory) -> APIEndpoint<MovieDTO> {
+        APIEndpoint(path: Path.details(movieId, category: category))
     }
 
     static func accountStates(
         movieId: Int,
+        category: MediaCategory,
         sessionId: String
     ) -> APIEndpoint<AccountStatesResponseDTO> {
         APIEndpoint(
-            path: Path.accountStates(movieId),
+            path: Path.accountStates(movieId, category: category),
             queryItems: [.sessionId(sessionId)]
         )
     }

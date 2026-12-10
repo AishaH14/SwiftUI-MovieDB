@@ -9,16 +9,21 @@ import Foundation
 
 enum MediaType: String, Encodable {
     case movie
+    case tv
+
+    init(_ category: MediaCategory) {
+        self = category == .movies ? .movie : .tv
+    }
 }
 
 struct UpdateFavoriteRequestDTO: Encodable {
-    let mediaType: MediaType = .movie
+    let mediaType: MediaType
     let mediaId: Int
     let favorite: Bool
 }
 
 struct UpdateWatchlistRequestDTO: Encodable {
-    let mediaType: MediaType = .movie
+    let mediaType: MediaType
     let mediaId: Int
     let watchlist: Bool
 }

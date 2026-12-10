@@ -13,6 +13,7 @@ protocol AccountRepository {
 
     func fetchMovieUserState(
         movieId: Int,
+        category: MediaCategory,
         sessionId: String
     ) async throws -> MovieUserState
 
@@ -20,6 +21,7 @@ protocol AccountRepository {
         accountId: Int,
         sessionId: String,
         movieId: Int,
+        category: MediaCategory,
         favorite: Bool
     ) async throws
 
@@ -27,6 +29,7 @@ protocol AccountRepository {
         accountId: Int,
         sessionId: String,
         movieId: Int,
+        category: MediaCategory,
         watchlist: Bool
     ) async throws
 

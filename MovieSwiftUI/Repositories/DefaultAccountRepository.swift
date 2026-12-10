@@ -25,10 +25,11 @@ final class DefaultAccountRepository: AccountRepository {
 
     func fetchMovieUserState(
         movieId: Int,
+        category: MediaCategory,
         sessionId: String
     ) async throws -> MovieUserState {
         let response = try await networkClient.request(
-            MovieEndpoints.accountStates(movieId: movieId, sessionId: sessionId)
+            MovieEndpoints.accountStates(movieId: movieId, category: category, sessionId: sessionId)
         )
         return response.toDomain()
     }
@@ -37,13 +38,14 @@ final class DefaultAccountRepository: AccountRepository {
         accountId: Int,
         sessionId: String,
         movieId: Int,
+        category: MediaCategory,
         favorite: Bool
     ) async throws {
         _ = try await networkClient.request(
             AccountEndpoints.updateFavorite(
                 accountId: accountId,
                 sessionId: sessionId,
-                request: UpdateFavoriteRequestDTO(mediaId: movieId, favorite: favorite)
+                request: UpdateFavoriteRequestDTO(mediaType: MediaType(category), mediaId: movieId, favorite: favorite)
             )
         )
     }
@@ -52,13 +54,14 @@ final class DefaultAccountRepository: AccountRepository {
         accountId: Int,
         sessionId: String,
         movieId: Int,
+        category: MediaCategory,
         watchlist: Bool
     ) async throws {
         _ = try await networkClient.request(
             AccountEndpoints.updateWatchlist(
                 accountId: accountId,
                 sessionId: sessionId,
-                request: UpdateWatchlistRequestDTO(mediaId: movieId, watchlist: watchlist)
+                request: UpdateWatchlistRequestDTO(mediaType: MediaType(category), mediaId: movieId, watchlist: watchlist)
             )
         )
     }

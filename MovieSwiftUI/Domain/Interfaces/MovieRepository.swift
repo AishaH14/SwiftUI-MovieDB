@@ -15,7 +15,7 @@ protocol MovieRepository {
         page: Int
     ) async throws -> MoviesPage
 
-    func fetchMovieDetails(movieId: Int) async throws -> MovieSummary
+    func fetchMovieDetails(movieId: Int, category: MediaCategory) async throws -> MovieSummary
 
     func searchMovies(
         query: String,

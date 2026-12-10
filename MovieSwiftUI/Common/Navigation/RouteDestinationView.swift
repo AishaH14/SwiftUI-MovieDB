@@ -18,9 +18,9 @@ struct RouteDestinationView: View {
 
     var body: some View {
         switch route {
-        case .movieDetails(let movieId):
+        case .movieDetails(let movieId, let category):
             MovieDetailsView(
-                viewModel: container.movieContainer.makeMovieDetailsViewModel(movieId: movieId),
+                viewModel: container.movieContainer.makeMovieDetailsViewModel(movieId: movieId, category: category),
                 authViewModel: authViewModel,
                 makeSelectListViewModel: { movieId, sessionId in
                     container.profileContainer.makeSelectListViewModel(movieId: movieId, sessionId: sessionId)

@@ -156,13 +156,8 @@ struct MoviesListView: View {
         }
     }
 
-    @ViewBuilder
     private func row(for item: MoviesListItemViewModel) -> some View {
-        if item.category == .movies {
-            NavigationLink(value: Route.movieDetails(movieId: item.id)) {
-                MoviesListRow(item: item)
-            }
-        } else {
+        NavigationLink(value: Route.movieDetails(movieId: item.id, category: item.category)) {
             MoviesListRow(item: item)
         }
     }

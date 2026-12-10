@@ -9,7 +9,7 @@
 import Foundation
 
 enum Route: Hashable {
-    case movieDetails(movieId: Int)
+    case movieDetails(movieId: Int, category: MediaCategory = .movies)
     case moviesList(MoviesListSource)
     case lists
     case mediaList(MediaListSource)
