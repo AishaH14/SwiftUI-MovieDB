@@ -20,6 +20,7 @@ final class MovieDetailsViewModel {
     }
 
     let movieId: Int
+    let category: MediaCategory
     private let fetchMovieDetailsUseCase: any FetchMovieDetailsUseCase
     private let movieUserStateUseCase: any MovieUserStateUseCase
 
@@ -32,10 +33,12 @@ final class MovieDetailsViewModel {
 
     init(
         movieId: Int,
+        category: MediaCategory,
         fetchMovieDetailsUseCase: any FetchMovieDetailsUseCase,
         movieUserStateUseCase: any MovieUserStateUseCase
     ) {
         self.movieId = movieId
+        self.category = category
         self.fetchMovieDetailsUseCase = fetchMovieDetailsUseCase
         self.movieUserStateUseCase = movieUserStateUseCase
     }
@@ -46,7 +49,7 @@ final class MovieDetailsViewModel {
         state = .loading
 
         do {
-            let movie = try await fetchMovieDetailsUseCase.execute(movieId: movieId)
+            let movie = try await fetchMovieDetailsUseCase.execute(movieId: movieId, category: category)
             state = .loaded(movie)
         } catch {
             guard !error.isCancellation else { return }
@@ -60,6 +63,7 @@ final class MovieDetailsViewModel {
         do {
             let userState = try await movieUserStateUseCase.fetchState(
                 movieId: movieId,
+                category: category,
                 sessionId: sessionId
             )
             isFavorite = userState.isFavorite
@@ -79,6 +83,7 @@ final class MovieDetailsViewModel {
         do {
             try await movieUserStateUseCase.updateFavorite(
                 movieId: movieId,
+                category: category,
                 favorite: newValue,
                 sessionId: sessionId
             )
@@ -98,6 +103,7 @@ final class MovieDetailsViewModel {
         do {
             try await movieUserStateUseCase.updateWatchlist(
                 movieId: movieId,
+                category: category,
                 watchlist: newValue,
                 sessionId: sessionId
             )

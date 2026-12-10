@@ -16,7 +16,7 @@ final class DefaultFetchMovieDetailsUseCase: FetchMovieDetailsUseCase {
         self.movieRepository = movieRepository
     }
 
-    func execute(movieId: Int) async throws -> MovieSummary {
-        try await movieRepository.fetchMovieDetails(movieId: movieId)
+    func execute(movieId: Int, category: MediaCategory) async throws -> MovieSummary {
+        try await movieRepository.fetchMovieDetails(movieId: movieId, category: category)
     }
 }
